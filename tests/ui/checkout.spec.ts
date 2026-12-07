@@ -1,14 +1,14 @@
 import { test, expect } from '../../src/fixtures';
 import { defaultCustomer } from '../../src/data/customers';
 
-test.describe('Checkout', () => {
+test.describe('Checkout', { tag: '@ui' }, () => {
   test.beforeEach(async ({ inventoryPage }) => {
     await inventoryPage.goto();
     await inventoryPage.addToCart('Sauce Labs Backpack');
     await inventoryPage.openCart();
   });
 
-  test('user can complete an order @smoke', async ({ cartPage, checkoutPage }) => {
+  test('CHK-UI-001 user can complete an order', { tag: '@smoke' }, async ({ cartPage, checkoutPage }) => {
     await expect(cartPage.items).toHaveCount(1);
     await cartPage.checkout();
 
@@ -18,7 +18,7 @@ test.describe('Checkout', () => {
     await expect(checkoutPage.completeHeader).toHaveText('Thank you for your order!');
   });
 
-  test('requires postal code', async ({ cartPage, checkoutPage }) => {
+  test('CHK-UI-002 requires postal code', { tag: '@regression' }, async ({ cartPage, checkoutPage }) => {
     await cartPage.checkout();
 
     await checkoutPage.fillCustomer({ ...defaultCustomer, postalCode: '' });

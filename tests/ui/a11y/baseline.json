@@ -1,0 +1,5 @@
+{
+  "_comment": "Known axe violations of the third-party demo app (rule ids per page). The test fails only on violations NOT listed here.",
+  "login": [],
+  "inventory": []
+}

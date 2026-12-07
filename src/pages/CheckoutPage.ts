@@ -15,11 +15,11 @@ export class CheckoutPage extends BasePage {
 
   constructor(page: Page) {
     super(page);
-    this.firstNameInput = this.byTestId('firstName');
-    this.lastNameInput = this.byTestId('lastName');
-    this.postalCodeInput = this.byTestId('postalCode');
-    this.continueButton = this.byTestId('continue');
-    this.finishButton = this.byTestId('finish');
+    this.firstNameInput = page.getByPlaceholder('First Name');
+    this.lastNameInput = page.getByPlaceholder('Last Name');
+    this.postalCodeInput = page.getByPlaceholder('Zip/Postal Code');
+    this.continueButton = page.getByRole('button', { name: 'Continue' });
+    this.finishButton = page.getByRole('button', { name: 'Finish' });
     this.completeHeader = this.byTestId('complete-header');
     this.errorMessage = this.byTestId('error');
   }
