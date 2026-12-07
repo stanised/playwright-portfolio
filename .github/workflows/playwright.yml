@@ -14,9 +14,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: lts/*
           cache: npm
@@ -27,13 +27,16 @@ jobs:
       - name: Type check
         run: npm run typecheck
 
+      - name: Traceability (every planned case has a test)
+        run: npm run trace:check
+
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium webkit
 
       - name: Run tests
         run: npx playwright test
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: playwright-report

@@ -21,11 +21,17 @@ export const test = base.extend<Fixtures>({
   cartPage: async ({ page }, use) => use(new CartPage(page)),
   checkoutPage: async ({ page }, use) => use(new CheckoutPage(page)),
 
-  bookingClient: async ({ request }, use) => use(new BookingClient(request)),
+  // Both clients delete the bookings they created after the test, also when the test fails.
+  bookingClient: async ({ request }, use) => {
+    const client = new BookingClient(request);
+    await use(client);
+    await client.cleanup();
+  },
   authedBookingClient: async ({ request }, use) => {
     const client = new BookingClient(request);
     await client.authenticate();
     await use(client);
+    await client.cleanup();
   },
 });
 

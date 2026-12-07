@@ -11,10 +11,11 @@ export class LoginPage extends BasePage {
 
   constructor(page: Page) {
     super(page);
-    this.usernameInput = this.byTestId('username');
-    this.passwordInput = this.byTestId('password');
-    this.loginButton = this.byTestId('login-button');
-    this.errorMessage = this.byTestId('error');
+    // saucedemo inputs have no <label>, so the placeholder is the user-facing name
+    this.usernameInput = page.getByPlaceholder('Username');
+    this.passwordInput = page.getByPlaceholder('Password');
+    this.loginButton = page.getByRole('button', { name: 'Login' });
+    this.errorMessage = this.byTestId('error'); // plain <h3> without a role-specific name
   }
 
   async login(username: string, password: string): Promise<void> {

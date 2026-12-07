@@ -18,14 +18,13 @@ export class InventoryPage extends BasePage {
     this.title = this.byTestId('title');
     this.items = this.byTestId('inventory-item');
     this.itemPrices = this.byTestId('inventory-item-price');
-    this.sortSelect = this.byTestId('product-sort-container');
+    this.sortSelect = page.getByRole('combobox');
     this.cartBadge = this.byTestId('shopping-cart-badge');
-    this.cartLink = this.byTestId('shopping-cart-link');
+    this.cartLink = this.byTestId('shopping-cart-link'); // icon link without an accessible name
   }
 
-  /** e.g. "Sauce Labs Backpack" -> add-to-cart-sauce-labs-backpack */
   async addToCart(productName: string): Promise<void> {
-    await this.byTestId(`add-to-cart-${this.slug(productName)}`).click();
+    await this.items.filter({ hasText: productName }).getByRole('button', { name: 'Add to cart' }).click();
   }
 
   async sortBy(option: SortOption): Promise<void> {
@@ -39,9 +38,5 @@ export class InventoryPage extends BasePage {
 
   async openCart(): Promise<void> {
     await this.cartLink.click();
-  }
-
-  private slug(name: string): string {
-    return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
   }
 }

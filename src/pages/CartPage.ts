@@ -10,7 +10,7 @@ export class CartPage extends BasePage {
   constructor(page: Page) {
     super(page);
     this.items = this.byTestId('inventory-item');
-    this.checkoutButton = this.byTestId('checkout');
+    this.checkoutButton = page.getByRole('button', { name: 'Checkout' });
   }
 
   async checkout(): Promise<void> {
