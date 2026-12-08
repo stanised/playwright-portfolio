@@ -31,11 +31,6 @@ export class InventoryPage extends BasePage {
     await this.sortSelect.selectOption(option);
   }
 
-  async getPrices(): Promise<number[]> {
-    const texts = await this.itemPrices.allTextContents();
-    return texts.map((t) => Number(t.replace('$', '')));
-  }
-
   async openCart(): Promise<void> {
     await this.cartLink.click();
   }
