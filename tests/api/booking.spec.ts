@@ -19,8 +19,11 @@ test.describe('Booking API', { tag: '@api' }, () => {
     const updated = buildBooking({ totalprice: 999, additionalneeds: 'Late checkout' });
 
     const body = await expectJson(await authedBookingClient.update(bookingid, updated), 200, BookingSchema);
-
     expect(body).toEqual(updated);
+
+    // The update must be persisted, not only echoed back.
+    const stored = await expectJson(await authedBookingClient.get(bookingid), 200, BookingSchema);
+    expect(stored).toEqual(updated);
   });
 
   test('BKG-API-003 rejects an update without a token', { tag: ['@smoke'] }, async ({ bookingClient }) => {
